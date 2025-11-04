@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Awareness Day - November 5th</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #E67E22;
+            --dark-orange: #D35400;
+            --light-orange: #F39C12;
+            --beige: #F5E6D3;
+            --dark-brown: #6D4C41;
+            --light-brown: #A1887F;
+            --text-dark: #333;
+            --text-light: #fff;
+            --section-padding: 80px 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: #fff;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--dark-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-orange), var(--light-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--text-light);
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-date {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 600;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--text-light);
+            color: var(--primary-orange);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-orange);
+        }
+
+        .maple-leaf {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 8rem;
+            z-index: 1;
+        }
+
+        .leaf-1 {
+            top: 10%;
+            left: 10%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .leaf-2 {
+            bottom: 10%;
+            right: 10%;
+            animation: float 20s infinite ease-in-out reverse;
+        }
+
+        .leaf-3 {
+            top: 50%;
+            right: 20%;
+            animation: float 18s infinite ease-in-out;
+        }
+
+        /* Events Section */
+        .events {
+            padding: var(--section-padding);
+            background-color: var(--beige);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-orange);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-orange);
+        }
+
+        .events-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .event-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .event-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .event-icon {
+            font-size: 3rem;
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-orange);
+            text-align: center;
+        }
+
+        .event-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .event-date {
+            font-weight: 600;
+            color: var(--dark-brown);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Support Sections */
+        .support-section {
+            padding: var(--section-padding);
+            position: relative;
+        }
+
+        .support-section:nth-child(even) {
+            background-color: var(--beige);
+        }
+
+        .support-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .support-content {
+            flex: 1;
+        }
+
+        .support-image {
+            flex: 1;
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .support-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .support-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .support-list li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .support-list li i {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary-orange);
+            font-size: 1.2rem;
+        }
+
+        /* Help Section */
+        .help-section {
+            padding: var(--section-padding);
+            background-color: var(--beige);
+        }
+
+        .help-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .help-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .help-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .help-card h3 {
+            color: var(--dark-orange);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .help-card p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .help-card ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .help-card li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .help-link {
+            color: var(--primary-orange);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .help-link:hover {
+            color: var(--dark-orange);
+        }
+
+        .help-link i {
+            margin-left: 5px;
+        }
+
+        /* Charity Section */
+        .charity {
+            padding: var(--section-padding);
+            background: linear-gradient(135deg, var(--primary-orange), var(--light-orange));
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .charity-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .charity-info {
+            flex: 1;
+        }
+
+        .charity-info h2 {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .charity-info p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .charity-donation {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .charity-donation h3 {
+            color: var(--dark-orange);
+            margin-bottom: 20px;
+        }
+
+        .charity-donation p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .donation-btn {
+            background-color: var(--primary-orange);
+            color: var(--text-light);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .donation-btn:hover {
+            background-color: var(--dark-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--text-light);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--light-orange);
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--light-orange);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-orange);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .support-container, .charity-content {
+                flex-direction: column;
+            }
+
+            .support-image {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-date {
+                font-size: 1.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .help-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.2);
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-orange);
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .parallax-layer {
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            top: -5%;
+            left: -5%;
+        }
+
+        /* 3D Card Effect */
+        .card-3d {
+            perspective: 1000px;
+        }
+
+        .card-3d-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d:hover .card-3d-inner {
+            transform: rotateY(10deg) rotateX(-10deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    Mental Health Awareness
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#support-others">Support Others</a></li>
+                    <li><a href="#support-yourself">Support Yourself</a></li>
+                    <li><a href="#get-help">Get Help</a></li>
+                    <li><a href="#charity">Charity</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="parallax">
+            <div class="parallax-layer" id="parallaxLayer"></div>
+        </div>
+        <i class="fas fa-maple-leaf maple-leaf leaf-1"></i>
+        <i class="fas fa-maple-leaf maple-leaf leaf-2"></i>
+        <i class="fas fa-maple-leaf maple-leaf leaf-3"></i>
+        <div class="hero-content">
+            <h1>MENTAL HEALTH AWARENESS DAY</h1>
+            <div class="hero-date">November 5th</div>
+            <p class="hero-description">
+                Life is more complex — work, family, social media, environmental stressors all combine. 
+                Social isolation, economic uncertainty, and rapid change can increase stress. 
+                Mental health conditions affect how someone functions — their mood, energy, relationships, and productivity.
+            </p>
+            <div class="hero-buttons">
+                <a href="#events" class="btn btn-primary">Our Events</a>
+                <a href="#get-help" class="btn btn-secondary">Get Help</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <h2 class="section-title">Our Fundraising Events</h2>
+            <div class="events-container">
+                <div class="event-card card-3d">
+                    <div class="card-3d-inner">
+                        <div class="event-icon">
+                            <i class="fas fa-cookie-bite"></i>
+                        </div>
+                        <h3 class="event-title">Bake Sale</h3>
+                        <p class="event-description">
+                            Join us for our delicious bake sale featuring homemade treats including:
+                            Ginger Cookies, Chocolate Chip Cookies, Brownies, and Cupcakes.
+                        </p>
+                        <div class="event-date">November 5th, 10:00 AM - 4:00 PM</div>
+                        <a href="#charity" class="btn btn-primary" style="width: 100%;">Learn More</a>
+                    </div>
+                </div>
+                <div class="event-card card-3d">
+                    <div class="card-3d-inner">
+                        <div class="event-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3 class="event-title">Dress Down Day</h3>
+                        <p class="event-description">
+                            Participate in our dress down day by wearing casual attire to work or school. 
+                            A simple way to show support for mental health awareness.
+                        </p>
+                        <div class="event-date">November 5th | $2 Donation</div>
+                        <a href="#charity" class="btn btn-primary" style="width: 100%;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Others Section -->
+    <section class="support-section" id="support-others">
+        <div class="container">
+            <h2 class="section-title">How to Support Others</h2>
+            <div class="support-container">
+                <div class="support-content">
+                    <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 30px;">
+                        Supporting someone with mental health challenges can make a significant difference in their recovery journey. 
+                        Here are some ways you can provide meaningful support:
+                    </p>
+                    <ul class="support-list">
+                        <li><i class="fas fa-headphones"></i> <strong>Listen actively:</strong> Give time, attention, and non-judgmental space. Sometimes just being present helps.</li>
+                        <li><i class="fas fa-comments"></i> <strong>Check-in regularly:</strong> A simple "How are you really doing?" can open doors to important conversations.</li>
+                        <li><i class="fas fa-hands-helping"></i> <strong>Encourage help-seeking:</strong> If someone seems to be struggling (persistent low mood, withdrawal, increased substance use, hopelessness) encourage professional support.</li>
+                        <li><i class="fas fa-heart"></i> <strong>Avoid stigma:</strong> Use respectful language, avoid dismissive phrases ("just snap out of it", etc).</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> <strong>Be aware of crisis signs:</strong> If someone is talking about harming themselves, feeling hopeless, withdrawing entirely — treat that seriously and connect to urgent help.</li>
+                        <li><i class="fas fa-hand-holding-heart"></i> <strong>Offer practical support:</strong> Helping with daily tasks, going to appointments, suggesting activities can reduce the isolation that often accompanies mental-health challenges.</li>
+                    </ul>
+                </div>
+                <div class="support-image">
+                    <img src="https://picsum.photos/seed/supportothers/600/400.jpg" alt="Supporting others">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Yourself Section -->
+    <section class="support-section" id="support-yourself">
+        <div class="container">
+            <h2 class="section-title">How to Support Yourself</h2>
+            <div class="support-container">
+                <div class="support-image">
+                    <img src="https://picsum.photos/seed/supportyourself/600/400.jpg" alt="Supporting yourself">
+                </div>
+                <div class="support-content">
+                    <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 30px;">
+                        Taking care of your own mental health is essential for overall well-being. 
+                        Here are strategies to support yourself:
+                    </p>
+                    <ul class="support-list">
+                        <li><i class="fas fa-bed"></i> <strong>Maintain basics:</strong> Good sleep, nutrition, physical activity, social connection. These are foundations for good mental health.</li>
+                        <li><i class="fas fa-spa"></i> <strong>Develop coping strategies:</strong> Mindfulness, breathing exercises, journaling, talking with trusted friends/family.</li>
+                        <li><i class="fas fa-search"></i> <strong>Recognize when you're slipping:</strong> Changes in mood, appetite, sleep, motivation, increased irritability or isolation can be signs. Early attention helps.</li>
+                        <li><i class="fas fa-shield-alt"></i> <strong>Set boundaries:</strong> Know your limits at work or in relationships; allow yourself rest and recovery.</li>
+                        <li><i class="fas fa-hands"></i> <strong>Engage in meaningful activity:</strong> Having purpose, contributing to something bigger than yourself helps sense of well-being and resilience.</li>
+                        <li><i class="fas fa-users"></i> <strong>Don't go it alone:</strong> Even if you don't have a diagnosable condition, connecting with others or with a professional can keep you in a healthier zone. Self-care isn't selfish; it's preventive.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Help Section -->
+    <section class="help-section" id="get-help">
+        <div class="container">
+            <h2 class="section-title">Where to Get Help on the Island</h2>
+            <div class="help-cards">
+                <div class="help-card">
+                    <h3>Island Health — Mental Health & Substance Use Services</h3>
+                    <p><strong>Who it's for:</strong> Adults (19+), children/youth, families on Vancouver Island facing mental-health and/or substance-use concerns ranging from moderate to severe.</p>
+                    <p><strong>Tailored to:</strong></p>
+                    <ul>
+                        <li>Someone who notices a change (in mood, sleep, function) & wants to connect with the public health system.</li>
+                        <li>People with moderate-to-severe conditions needing more structured service (beyond self-help).</li>
+                        <li>Families looking for formal services for a loved one.</li>
+                        <li>People in crisis or with urgent needs (via the crisis line or mobile response).</li>
+                    </ul>
+                    <a href="#" class="help-link">Visit Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="help-card">
+                    <h3>Vancouver Island Crisis Society (VICS) — Crisis & Suicide-Prevention Support</h3>
+                    <p><strong>Who it's for:</strong> Anyone on Vancouver Island (and adjacent communities) experiencing immediate emotional/crisis distress (including suicidal thoughts), or for people wanting to help intervene/support.</p>
+                    <p><strong>Tailored to:</strong></p>
+                    <ul>
+                        <li>People whose mental-health/substance-use concerns are longer-term, or part of a complex mix (housing instability + mental health + substance use).</li>
+                        <li>Those needing supportive housing rather than just outpatient counselling.</li>
+                        <li>People interested in community inclusion and peer-based recovery rather than acute hospital-style services.</li>
+                        <li>Organizations/families interested in training and education on mental-health issues.</li>
+                    </ul>
+                    <a href="#" class="help-link">Visit Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="help-card">
+                    <h3>Vancouver Island Mental Health Society (VIMHS) — Housing, Recovery, Education and Harm Reduction</h3>
+                    <p><strong>Who it's for:</strong> Adults (especially those with more persistent or complex mental-health and substance-use issues) who may need wraparound supports (housing, rehabilitation, harm reduction, community inclusion).</p>
+                    <p><strong>Services include:</strong></p>
+                    <ul>
+                        <li>Supportive housing programs</li>
+                        <li>Recovery and rehabilitation services</li>
+                        <li>Community education and awareness</li>
+                        <li>Harm reduction initiatives</li>
+                        <li>Peer support programs</li>
+                    </ul>
+                    <a href="#" class="help-link">Visit Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charity Section -->
+    <section class="charity" id="charity">
+        <div class="container">
+            <div class="charity-content">
+                <div class="charity-info">
+                    <h2>Supporting Canadian Mental Health Association (CMHA)</h2>
+                    <p>
+                        All proceeds from our Bake Sale and Dress Down Day events will be donated to the Canadian Mental Health Association (CMHA) Cowichan Valley Branch. 
+                        CMHA is a national charity that helps maintain and improve mental health for all Canadians.
+                    </p>
+                    <p>
+                        CMHA Cowichan Valley Branch provides vital mental health services and resources to our local community, 
+                        including support groups, education programs, and crisis intervention services.
+                    </p>
+                    <p>
+                        By participating in our events, you're directly contributing to these essential services that help 
+                        individuals and families in our community navigate mental health challenges.
+                    </p>
+                </div>
+                <div class="charity-donation">
+                    <h3>Make a Direct Donation</h3>
+                    <p>
+                        Can't make it to our events? You can still support CMHA Cowichan Valley Branch by making a direct donation. 
+                        Every contribution helps ensure that mental health support remains accessible to everyone in our community.
+                    </p>
+                    <a href="#" class="donation-btn">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>
+                        Mental Health Awareness Day is an annual campaign dedicated to raising awareness about mental health issues, 
+                        reducing stigma, and promoting mental wellness in our community.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#events">Events</a></p>
+                    <p><a href="#support-others">Support Others</a></p>
+                    <p><a href="#support-yourself">Support Yourself</a></p>
+                    <p><a href="#get-help">Get Help</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@mentalhealthawareness.ca</p>
+                    <p>Phone: (250) 123-4567</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Mental Health Awareness Day. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe Elements for Animation
+        document.querySelectorAll('.event-card, .help-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax Effect for Hero Section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.getElementById('parallaxLayer');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // 3D Card Tilt Effect
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.querySelector('.card-3d-inner').style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.querySelector('.card-3d-inner').style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Animated Counter for Statistics (if needed in the future)
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Form Validation (if forms are added in the future)
+        function validateForm(form) {
+            let isValid = true;
+            const inputs = form.querySelectorAll('input[required], textarea[required]');
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.classList.add('error');
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Add this to your existing JavaScript
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add fade-in animation to sections as they come into view
+            const sections = document.querySelectorAll('section');
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                sectionObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
